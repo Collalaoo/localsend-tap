@@ -58,7 +58,7 @@ jobs:
         run: flutter build apk --release --target-platform android-arm64
 
       - name: Upload APK
-        uses: actions/upload-artifact@v6
+        uses: actions/upload-artifact@v7
         with:
           name: localsend-tap-arm64
           path: app/build/app/outputs/flutter-apk/app-release.apk
