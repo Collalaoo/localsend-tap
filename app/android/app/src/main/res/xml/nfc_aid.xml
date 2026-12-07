@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<host-apdu-service xmlns:android="http://schemas.android.com/apk/res/android"
+    android:description="@string/nfc_hce_description"
+    android:requireDeviceUnlock="true">
+    <aid-group
+        android:description="@string/nfc_hce_description"
+        android:category="other">
+        <!-- ASCII "LOCALSEND" with the proprietary-AID prefix 0xF0. -->
+        <aid-filter android:name="F04C4F43414C53454E44" />
+    </aid-group>
+</host-apdu-service>
