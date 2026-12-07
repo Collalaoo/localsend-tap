@@ -33,7 +33,7 @@ class _TapGlow extends StatelessWidget {
       child: Align(
         alignment: Alignment.topCenter,
         child: TweenAnimationBuilder<double>(
-          tween: Tween(begin: 0, end: 1),
+          tween: Tween<double>(begin: 0, end: 1),
           duration: const Duration(milliseconds: 900),
           builder: (context, t, _) {
             final opacity = ((t < 0.6 ? t / 0.6 : (1 - t) / 0.4)).clamp(0.0, 1.0).toDouble();
