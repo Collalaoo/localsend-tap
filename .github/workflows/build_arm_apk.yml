@@ -17,6 +17,15 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v6
 
+      - name: Free disk space
+        run: |
+          sudo rm -rf /usr/share/dotnet /opt/ghc /opt/hostedtoolcache/CodeQL \
+            /usr/local/lib/android/sdk/system-images /usr/local/lib/android/sdk/emulator /usr/share/swift || true
+          sudo find /usr/local/lib/android/sdk/ndk -mindepth 1 -maxdepth 1 -type d ! -name '28.2.13676358' -exec rm -rf {} + || true
+          sudo docker system prune -af || true
+          sudo apt-get clean
+          df -h /
+
       - name: Remove proprietary dependencies
         run: sh support/scripts/remove_proprietary_dependencies.sh
 
